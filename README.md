@@ -2,13 +2,13 @@
 
 > AI 驱动的智能菜谱生成系统 - 在约束条件下做出最好吃的菜
 
-[![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/MRLMRML/JerryKing-s-Trove)
+[![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/realJerryKing/JerryKing-s-Trove)
 
-[![GitHub Pages](https://img.shields.io/badge/Demo-🌐%20在线预览-blue)](https://mrlmrml.github.io/food-craft/)
-[![Recipes](https://img.shields.io/badge/菜谱-1744+-red)](https://github.com/MRLMRML/food-craft/tree/main/recipes)
-[![Ingredients](https://img.shields.io/badge/食材-1025+-green)](https://github.com/MRLMRML/food-craft/tree/main/knowledge/ingredients)
-[![Cuisines](https://img.shields.io/badge/菜系-39+-orange)](https://github.com/MRLMRML/food-craft/tree/main/knowledge/cuisines)
-[![Scenes](https://img.shields.io/badge/场景-7-purple)](https://github.com/MRLMRML/food-craft/tree/main/scenes)
+[![GitHub Pages](https://img.shields.io/badge/Demo-🌐%20在线预览-blue)](https://realjerryking.github.io/food-craft/)
+[![Recipes](https://img.shields.io/badge/菜谱-1744+-red)](https://github.com/realJerryKing/food-craft/tree/main/recipes)
+[![Ingredients](https://img.shields.io/badge/食材-1025+-green)](https://github.com/realJerryKing/food-craft/tree/main/knowledge/ingredients)
+[![Cuisines](https://img.shields.io/badge/菜系-39+-orange)](https://github.com/realJerryKing/food-craft/tree/main/knowledge/cuisines)
+[![Scenes](https://img.shields.io/badge/场景-7-purple)](https://github.com/realJerryKing/food-craft/tree/main/scenes)
 
 ---
 
@@ -27,7 +27,7 @@ Food Craft 是一个 AI Skill，帮用户生成菜谱。
 1. **文字输出**：直接在对话中展示（默认）
 2. **网页输出**：生成 HTML，浏览器打开查看（美化版本）
 
-**在线 Demo**：[https://mrlmrml.github.io/food-craft/](https://mrlmrml.github.io/food-craft/)
+**在线 Demo**：[https://realjerryking.github.io/food-craft/](https://realjerryking.github.io/food-craft/)
 
 ---
 
