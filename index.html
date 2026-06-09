@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Craft - 菜谱展示</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #FFF8F0;
+            --card: #FFFFFF;
+            --primary: #D4A574;
+            --secondary: #8B6F47;
+            --accent: #E8C9A0;
+            --text: #5D4E37;
+            --text-light: #8B7D6B;
+            --green: #7DB87D;
+            --red: #D4756B;
+            --border: #E8D5C0;
+        }
+        body { font-family: 'Noto Sans SC', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+        
+        header { background: linear-gradient(135deg, #F5E6D3, #E8D5C0); padding: 40px 0; text-align: center; border-bottom: 3px solid var(--accent); }
+        header h1 { font-family: 'Noto Serif SC', serif; font-size: 2.2rem; color: var(--secondary); }
+        header p { color: var(--text-light); margin-top: 8px; }
+        
+        .section { background: white; border-radius: 16px; padding: 30px; margin: 30px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.06); }
+        .section-title { font-family: 'Noto Serif SC', serif; font-size: 1.4rem; color: var(--secondary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        
+        .prompt-box { background: #F5F5F5; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary); font-style: italic; color: var(--text-light); }
+        
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .meta-item { text-align: center; padding: 18px; background: linear-gradient(135deg, #F5E6D3, #E8D5C0); border-radius: 12px; }
+        .meta-value { font-size: 1.6rem; font-weight: 700; color: var(--secondary); }
+        .meta-label { font-size: 0.85rem; color: var(--text-light); }
+        
+        .menu-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .menu-tag { padding: 8px 18px; background: white; border: 1px solid var(--accent); border-radius: 20px; font-size: 0.95rem; color: var(--secondary); }
+        
+        .recipe { margin-bottom: 30px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+        .recipe:last-child { margin-bottom: 0; }
+        .recipe-header { padding: 20px 25px; background: linear-gradient(135deg, #F5E6D3, #E8D5C0); }
+        .recipe-badge { display: inline-block; padding: 4px 12px; background: rgba(255,255,255,0.8); border-radius: 15px; font-size: 0.8rem; color: var(--secondary); margin-bottom: 8px; }
+        .recipe-name { font-family: 'Noto Serif SC', serif; font-size: 1.3rem; color: var(--secondary); }
+        .recipe-meta { display: flex; gap: 15px; margin-top: 8px; font-size: 0.9rem; color: var(--text-light); flex-wrap: wrap; }
+        
+        .recipe-body { padding: 25px; }
+        .sub-title { font-weight: 600; color: var(--secondary); margin: 20px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+        .sub-title:first-child { margin-top: 0; }
+        
+        .ingredients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+        .ingredient { display: flex; justify-content: space-between; padding: 10px 14px; background: #F9F9F9; border-radius: 8px; font-size: 0.9rem; }
+        .ingredient .amount { color: var(--primary); font-weight: 600; }
+        
+        .steps { margin-top: 15px; }
+        .step { display: flex; gap: 15px; margin-bottom: 15px; padding: 15px; background: #F9F9F9; border-radius: 12px; }
+        .step-num { width: 32px; height: 32px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .step-content { flex: 1; }
+        .step-tip { margin-top: 8px; padding: 10px; background: #FFF3CD; border-radius: 8px; font-size: 0.88rem; color: #856404; }
+        
+        .key-points { padding: 18px; background: #E8F5E8; border-radius: 12px; border-left: 4px solid var(--green); margin-top: 20px; }
+        .key-points ul { list-style: none; }
+        .key-points li { padding: 5px 0; }
+        .key-points li::before { content: "✨ "; }
+        
+        .shop-category { margin-bottom: 20px; }
+        .shop-category h4 { color: var(--text); font-size: 0.95rem; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+        .shop-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+        .shop-item { display: flex; justify-content: space-between; padding: 8px 12px; background: #F5F5F5; border-radius: 6px; font-size: 0.9rem; }
+        .shop-price { color: var(--red); font-weight: 600; }
+        
+        .total-box { text-align: center; padding: 20px; background: linear-gradient(135deg, #F5E6D3, #E8D5C0); border-radius: 12px; margin-top: 20px; }
+        .total-value { font-size: 2rem; font-weight: 700; color: var(--secondary); }
+        .total-label { font-size: 0.9rem; color: var(--text-light); }
+        
+        .timeline { margin-top: 15px; }
+        .timeline-item { display: flex; gap: 15px; margin-bottom: 12px; padding: 14px; background: #F5F5F5; border-radius: 10px; }
+        .timeline-time { width: 70px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
+        .timeline-task { font-weight: 600; }
+        .timeline-desc { font-size: 0.9rem; color: var(--text-light); }
+        
+        footer { text-align: center; padding: 30px 0; color: var(--text-light); font-size: 0.9rem; margin-top: 20px; }
+        footer a { color: var(--primary); text-decoration: none; }
+        
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .meta-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🍽️ Food Craft</h1>
+            <p>AI 智能菜谱 - 为你定制的晚餐方案</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="section">
+            <div class="section-title">💬 你的需求</div>
+            <div class="prompt-box">
+                "4个人吃晚餐，预算200元左右，想吃家常菜，有红烧肉吗？再配几个下饭的菜。"
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📋 今日菜单</div>
+            <div class="meta-grid">
+                <div class="meta-item"><div class="meta-value">4人</div><div class="meta-label">用餐人数</div></div>
+                <div class="meta-item"><div class="meta-value">60分钟</div><div class="meta-label">预计时长</div></div>
+                <div class="meta-item"><div class="meta-value">¥186</div><div class="meta-label">预计总成本</div></div>
+                <div class="meta-item"><div class="meta-value">2800大卡</div><div class="meta-label">预计总热量</div></div>
+            </div>
+            <div class="menu-tags">
+                <span class="menu-tag">🥩 红烧肉</span>
+                <span class="menu-tag">🐟 清蒸鲈鱼</span>
+                <span class="menu-tag">🥦 蒜蓉西兰花</span>
+                <span class="menu-tag">🍅 番茄炒蛋</span>
+                <span class="menu-tag">🍲 紫菜蛋花汤</span>
+                <span class="menu-tag">🍚 米饭</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">👨‍🍳 详细做法</div>
+            
+            <div class="recipe">
+                <div class="recipe-header">
+                    <span class="recipe-badge">主菜 · 家常菜</span>
+                    <div class="recipe-name">🥩 红烧肉</div>
+                    <div class="recipe-meta">
+                        <span>⏱️ 60分钟</span>
+                        <span>🔥 350大卡/份</span>
+                        <span>💰 ¥45</span>
+                        <span>📊 中等难度</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="sub-title">📦 食材</div>
+                    <div class="ingredients-grid">
+                        <div class="ingredient"><span>五花肉</span><span class="amount">500g</span></div>
+                        <div class="ingredient"><span>冰糖</span><span class="amount">30g</span></div>
+                        <div class="ingredient"><span>生抽</span><span class="amount">2勺</span></div>
+                        <div class="ingredient"><span>老抽</span><span class="amount">1勺</span></div>
+                        <div class="ingredient"><span>料酒</span><span class="amount">2勺</span></div>
+                        <div class="ingredient"><span>八角</span><span class="amount">2个</span></div>
+                        <div class="ingredient"><span>桂皮</span><span class="amount">1小块</span></div>
+                        <div class="ingredient"><span>姜片</span><span class="amount">3片</span></div>
+                    </div>
+                    <div class="sub-title">👨‍🍳 步骤</div>
+                    <div class="steps">
+                        <div class="step"><div class="step-num">1</div><div class="step-content"><p>五花肉切块，冷水下锅，加姜片、料酒焯水，捞出洗净</p><div class="step-tip">💡 冷水下锅可以更好地去除血水</div></div></div>
+                        <div class="step"><div class="step-num">2</div><div class="step-content"><p>锅中放少许油，放入冰糖，小火炒至焦糖色</p><div class="step-tip">💡 冰糖更容易操作，炒到起大泡变色即可</div></div></div>
+                        <div class="step"><div class="step-num">3</div><div class="step-content"><p>放入五花肉翻炒上色，加入姜片、八角、桂皮</p></div></div>
+                        <div class="step"><div class="step-num">4</div><div class="step-content"><p>加入生抽、老抽、料酒，翻炒均匀</p></div></div>
+                        <div class="step"><div class="step-num">5</div><div class="step-content"><p>加入开水，没过肉，大火烧开后转小火炖45分钟</p><div class="step-tip">💡 一定要加开水，冷水会让肉变硬</div></div></div>
+                        <div class="step"><div class="step-num">6</div><div class="step-content"><p>大火收汁，汤汁浓稠即可出锅</p></div></div>
+                    </div>
+                    <div class="key-points">
+                        <ul>
+                            <li>五花肉要选三层的，肥瘦相间才好吃</li>
+                            <li>焯水后要用冷水冲洗，去除浮沫</li>
+                            <li>炖肉时要小火慢炖，肉才会软烂</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe">
+                <div class="recipe-header">
+                    <span class="recipe-badge">荤菜 · 粤菜</span>
+                    <div class="recipe-name">🐟 清蒸鲈鱼</div>
+                    <div class="recipe-meta">
+                        <span>⏱️ 20分钟</span>
+                        <span>🔥 180大卡/份</span>
+                        <span>💰 ¥55</span>
+                        <span>📊 简单</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="sub-title">📦 食材</div>
+                    <div class="ingredients-grid">
+                        <div class="ingredient"><span>鲈鱼</span><span class="amount">1条</span></div>
+                        <div class="ingredient"><span>姜</span><span class="amount">1块</span></div>
+                        <div class="ingredient"><span>葱</span><span class="amount">2根</span></div>
+                        <div class="ingredient"><span>蒸鱼豉油</span><span class="amount">2勺</span></div>
+                    </div>
+                    <div class="sub-title">👨‍🍳 步骤</div>
+                    <div class="steps">
+                        <div class="step"><div class="step-num">1</div><div class="step-content"><p>鲈鱼清洗干净，两面划几刀，用料酒和姜片腌制10分钟</p></div></div>
+                        <div class="step"><div class="step-num">2</div><div class="step-content"><p>盘底铺上姜片和葱段，放上鱼</p></div></div>
+                        <div class="step"><div class="step-num">3</div><div class="step-content"><p>水开后上锅蒸8-10分钟</p><div class="step-tip">💡 不要蒸太久，鱼肉会变老</div></div></div>
+                        <div class="step"><div class="step-num">4</div><div class="step-content"><p>倒掉蒸出的水，铺上新的姜丝和葱丝，淋上蒸鱼豉油</p></div></div>
+                        <div class="step"><div class="step-num">5</div><div class="step-content"><p>烧热油淋在鱼身上</p><div class="step-tip">💡 油要烧到冒烟，淋上去才会香</div></div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recipe">
+                <div class="recipe-header">
+                    <span class="recipe-badge">素菜 · 家常菜</span>
+                    <div class="recipe-name">🥦 蒜蓉西兰花</div>
+                    <div class="recipe-meta">
+                        <span>⏱️ 10分钟</span>
+                        <span>🔥 80大卡/份</span>
+                        <span>💰 ¥15</span>
+                        <span>📊 简单</span>
+                    </div>
+                </div>
+                <div class="recipe-body">
+                    <div class="sub-title">📦 食材</div>
+                    <div class="ingredients-grid">
+                        <div class="ingredient"><span>西兰花</span><span class="amount">1朵</span></div>
+                        <div class="ingredient"><span>大蒜</span><span class="amount">5瓣</span></div>
+                    </div>
+                    <div class="sub-title">👨‍🍳 步骤</div>
+                    <div class="steps">
+                        <div class="step"><div class="step-num">1</div><div class="step-content"><p>西兰花切小朵，焯水30秒捞出过冷水</p></div></div>
+                        <div class="step"><div class="step-num">2</div><div class="step-content"><p>锅中放油，蒜末炒香，放入西兰花翻炒，加盐调味</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🛒 采购清单</div>
+            <div class="shop-category">
+                <h4>🥩 肉类/海鲜</h4>
+                <div class="shop-items">
+                    <div class="shop-item"><span>五花肉 500g</span><span class="shop-price">¥25</span></div>
+                    <div class="shop-item"><span>鲈鱼 1条</span><span class="shop-price">¥35</span></div>
+                </div>
+            </div>
+            <div class="shop-category">
+                <h4>🥬 蔬菜</h4>
+                <div class="shop-items">
+                    <div class="shop-item"><span>西兰花 1朵</span><span class="shop-price">¥8</span></div>
+                    <div class="shop-item"><span>番茄 2个</span><span class="shop-price">¥6</span></div>
+                    <div class="shop-item"><span>紫菜 10g</span><span class="shop-price">¥5</span></div>
+                    <div class="shop-item"><span>姜葱蒜</span><span class="shop-price">¥8</span></div>
+                </div>
+            </div>
+            <div class="shop-category">
+                <h4>🥚 蛋类/主食</h4>
+                <div class="shop-items">
+                    <div class="shop-item"><span>鸡蛋 10个</span><span class="shop-price">¥12</span></div>
+                    <div class="shop-item"><span>大米 1kg</span><span class="shop-price">¥8</span></div>
+                </div>
+            </div>
+            <div class="shop-category">
+                <h4>🧂 调味料</h4>
+                <div class="shop-items">
+                    <div class="shop-item"><span>冰糖/八角/桂皮</span><span class="shop-price">¥10</span></div>
+                    <div class="shop-item"><span>生抽/老抽/料酒</span><span class="shop-price">¥34</span></div>
+                    <div class="shop-item"><span>蒸鱼豉油</span><span class="shop-price">¥15</span></div>
+                </div>
+            </div>
+            <div class="total-box">
+                <div class="total-label">预计总成本</div>
+                <div class="total-value">¥186</div>
+                <div class="total-label">人均 ¥46.5</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">⏱️ 时间规划（总计 60 分钟）</div>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-time">0 分钟</div><div><div class="timeline-task">开始备菜</div><div class="timeline-desc">五花肉切块、鲈鱼处理、蔬菜清洗切配、鸡蛋打散</div></div></div>
+                <div class="timeline-item"><div class="timeline-time">10 分钟</div><div><div class="timeline-task">开始煮饭</div><div class="timeline-desc">电饭煲煮饭</div></div></div>
+                <div class="timeline-item"><div class="timeline-time">15 分钟</div><div><div class="timeline-task">开始做红烧肉</div><div class="timeline-desc">焯水、炒糖色、炖煮</div></div></div>
+                <div class="timeline-item"><div class="timeline-time">45 分钟</div><div><div class="timeline-task">开始做清蒸鲈鱼</div><div class="timeline-desc">腌制、蒸制</div></div></div>
+                <div class="timeline-item"><div class="timeline-time">55 分钟</div><div><div class="timeline-task">开始炒菜</div><div class="timeline-desc">蒜蓉西兰花、番茄炒蛋</div></div></div>
+                <div class="timeline-item"><div class="timeline-time">60 分钟</div><div><div class="timeline-task">做汤</div><div class="timeline-desc">紫菜蛋花汤</div></div></div>
+                <div class="timeline-item"><div class="timeline-time">65 分钟</div><div><div class="timeline-task">上桌开吃 🍽️</div></div></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>🍽️ Food Craft - AI 智能菜谱生成系统</p>
+            <p style="margin-top: 8px;">
+                <a href="https://github.com/realJerryKing/food-craft">GitHub</a> · 
+                <a href="https://github.com/realJerryKing/food-craft/blob/main/SKILL.md">SKILL.md</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
